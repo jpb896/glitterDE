@@ -14,6 +14,7 @@ gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 from gi.repository import Gdk, GLib, GObject, Gtk  # noqa: E402
 
+from .i18n import tr
 from . import appkit, config, pickers, scheme, tokens
 from .menus import ChoiceButton
 from .widgets import label
@@ -156,10 +157,10 @@ class ThemeEditor(appkit.GlassDialog):
         box.pack_start(label("Name", "h2"), False, False, 0); box.pack_start(self.name, False, False, 0)
         mode = ChoiceButton([("light", "Light apps"), ("dark", "Dark apps")], light=True)
         mode.set_active_id(self.meta["appearance"].get("app_scheme", "light")); mode.connect("changed", lambda c: self._set_meta("app_scheme", c.get_active_id()))
-        r = Gtk.Box(spacing=10); r.pack_start(label("App colour scheme"), True, True, 0); r.pack_end(mode, False, False, 0)
+        r = Gtk.Box(spacing=10); r.pack_start(label(tr("App colour scheme")), True, True, 0); r.pack_end(mode, False, False, 0)
         box.pack_start(r, False, False, 4)
 
-        box.pack_start(label("Colours", "h2"), False, False, 4)
+        box.pack_start(label(tr("Colours"), "h2"), False, False, 4)
         for title, path in COLOURS:
             try:
                 cur = tokens.hex_rgba(_get(self.pal, path))
